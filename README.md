@@ -1,18 +1,17 @@
-## Getting Started
+# Club Finance Manager
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Desktop budget and audit ledger built in Java Swing for managing student club events at BITS Pilani, Dubai Campus (`MAC F212 / CS F213` Mini-Project).
 
-## Folder Structure
+**Author:** Ruben Joel Pereira (`2025ADPS0593U`) — Team #71 ("SinglePlayer")
 
-The workspace contains two folders by default, where:
+## Features
+- Three event types (`FlagshipFest`, `ClubWorkshop`, `CharityFundraiser`) extending abstract `CampusEvent`
+- Guarded expense logging with custom checked exceptions (`InvalidTransactionException`, `InsufficientFundsException`)
+- Audit compliance check (`Auditable` interface, `AED 5,000` review threshold) and `.txt` report export
+- Case-insensitive filtering and multi-criteria sorting (`Comparable` + `Comparator`)
+- CSV persistence via Singleton `StorageManager` and 30-second daemon `AutoSaveTask`
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
-
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
-
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
-
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## Compile & Run (JDK 11+)
+```bash
+javac -encoding UTF-8 -d bin src/clubfinance/*.java
+java -cp bin clubfinance.ClubFinanceApp
